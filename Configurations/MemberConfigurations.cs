@@ -17,7 +17,7 @@ namespace mvc03.Configurations
             builder.HasIndex(m => m.Phone).IsUnique();
             builder.ToTable(t =>
             {
-                t.HasCheckConstraint("CK_Member_Phone", "Phone like '010%' or like '011%' or like '012%'");
+                t.HasCheckConstraint("CK_Member_Phone", "Phone like '010%' or Phone  like '011%' or Phone  like '012%' or Phone like '015%'");
             });
 
             builder.Property(m => m.JoinDate).IsRequired().HasDefaultValueSql("GETDATE()");
