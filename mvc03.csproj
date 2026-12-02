@@ -16,9 +16,6 @@
 
   <ItemGroup>
     <Folder Include="Entities\" />
-    <Folder Include="Configurations\" />
-    <Folder Include="Repositories.Contract\" />
-    <Folder Include="Repositories\" />
   </ItemGroup>
 
 </Project>

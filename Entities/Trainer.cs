@@ -2,7 +2,7 @@
 
 namespace mvc03.Entities
 {
-    public class Trainer
+    public class Trainer :BaseModel
     {
         public string Name { get; set; } = null!;
         public string Email { get; set; } = null!;
@@ -11,7 +11,7 @@ namespace mvc03.Entities
         public DateOnly DOB { get; set; }
         public Speciality Speciality { get; set; }  
         public Gender Gender { get; set; }
-        public Address Address { get; set; }
+        public Address Address { get; set; } = null!;
 
 
         public ICollection<Session> Sessions =
