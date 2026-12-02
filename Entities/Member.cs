@@ -8,7 +8,7 @@ namespace mvc03.Entities
     public class Member : BaseModel
     {
         public string Name { get; set; } = null!;
-        public Address Address {  get; set; }
+        public Address Address { get; set; } = null!;
         public string Email { get; set; } = null!;
         public string Phone { get; set; } = null!;
         public DateOnly DateOfBirth { get; set; }
