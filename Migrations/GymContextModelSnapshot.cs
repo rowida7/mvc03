@@ -182,6 +182,41 @@ namespace mvc03.Migrations
                         {
                             t.HasCheckConstraint("Ck_DurationDays", "DurationDays between 1 and 365");
                         });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Access to the gym for one month",
+                            DurationDays = 30,
+                            IsActive = true,
+                            Name = "Basic",
+                            Price = 500m,
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Access to the gym for three months",
+                            DurationDays = 90,
+                            IsActive = true,
+                            Name = "Standard",
+                            Price = 1300m,
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Access to the gym for one year",
+                            DurationDays = 365,
+                            IsActive = true,
+                            Name = "Premium",
+                            Price = 4500m,
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        });
                 });
 
             modelBuilder.Entity("mvc03.Entities.Session", b =>

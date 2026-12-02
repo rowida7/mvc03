@@ -10,10 +10,19 @@ namespace mvc03.Context
         public DbSet<Plan> Plans { get; set; }
         public DbSet<Session> Sessions { get; set; }
         public DbSet<Membership> Memberships { get; set; }
+
+        public GymContext(DbContextOptions options) : base(options)
+        {
+            
+        }
+
+        public GymContext()
+        {
+        }
+
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer("Server=.;Database=GymManagementSystem;Trusted_Connection=True;" +
-                "TrustServerCertificate=True;");
+            
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

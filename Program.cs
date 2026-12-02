@@ -1,3 +1,8 @@
+using Microsoft.EntityFrameworkCore;
+using mvc03.Context;
+using mvc03.Repositories;
+using mvc03.Repositories.Contract;
+
 namespace mvc03
 {
     public class Program
@@ -8,6 +13,12 @@ namespace mvc03
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+            builder.Services.AddDbContext<GymContext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
+
 
             var app = builder.Build();
 
