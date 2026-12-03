@@ -68,7 +68,7 @@ namespace mvc03.Controllers
             }
             else
             {
-                TempData["erorrMsg"] = "Can Update This Plan";
+                TempData["errorMsg"] = "Can Update This Plan";
                 return View(updatedPlan);
             }
           

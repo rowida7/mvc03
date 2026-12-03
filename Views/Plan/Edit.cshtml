@@ -4,6 +4,14 @@
     ViewData["Title"] = "Edit";
 }
 
+@if (TempData["errorMsg"] is not null)
+{
+     <div class="toasts" role="status" aria-live="polite">
+         <div class="toast-r error"><i class="bi bi-exclamation-circle-fill"></i><span>ErrorMessage</span><button type="button" aria-label="Close">&times;</button></div>
+        }
+        </div>
+}
+
 <div class="page-head">
     <div>
         <h1 class="page-title">Edit plan</h1>
@@ -46,3 +54,4 @@
         <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Save plan</button>
     </div>
 </form>
+
