@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using mvc03.Context;
 using mvc03.Repositories;
 using mvc03.Repositories.Contract;
+using mvc03.Services.Contract;
+using mvc03.Services;
 
 namespace mvc03
 {
@@ -15,6 +17,7 @@ namespace mvc03
             builder.Services.AddControllersWithViews();
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddDbContext<GymContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));

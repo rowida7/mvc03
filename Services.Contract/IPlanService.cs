@@ -1,0 +1,13 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using mvc03.ViewModels;
+
+namespace mvc03.Services.Contract
+{
+    public interface IPlanService
+    {
+        Task<IEnumerable<PlanViewModel>> GetAllAsync(CancellationToken ct);
+        Task<UpdatePlanViewModel?> GetToUpdateAsync(int id, CancellationToken ct);
+        Task<bool> UpdatePlanAsync(int id, UpdatePlanViewModel updatedPlan, CancellationToken ct);
+
+    }
+}

@@ -1,81 +1,62 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using mvc03.Entities;
+using mvc03.Repositories;
 using mvc03.Repositories.Contract;
+using mvc03.Services.Contract;
+using mvc03.ViewModels;
 
 namespace mvc03.Controllers
 {
-    public class PlanController :Controller
+    public class PlanController : Controller
     {
-        private readonly IPlanRepository _planRepository;
-        private readonly IMembershipRepository _membershipRepository;
+        private readonly IPlanService _planService;
 
-        public PlanController(IPlanRepository planRepository, IMembershipRepository membershipRepository)
+        public PlanController(IPlanService planService)
         {
-            _planRepository = planRepository;
-            _membershipRepository = membershipRepository;
+            _planService = planService;
         }
         public async Task<IActionResult> Index(CancellationToken ct)
         {
-            var plans = await _planRepository.GetAll(ct);
+            var plans = await _planService.GetAllAsync(ct);
             return View(plans);
         }
 
         [HttpGet]
         public async Task<IActionResult> Edit(int id, CancellationToken ct)
         {
-            var plan = await _planRepository.GetById(id,ct);
-            if(plan is null || !plan.IsActive)
+            var plan = await _planService.GetToUpdateAsync(id, ct);
+
+            if (plan is null)
             {
+                TempData["errorMsg"] = "This Plan Cannot Be Updated";
                 return RedirectToAction(nameof(Index));
             }
-
-            var hasActiveMemberships = await _membershipRepository.AnyAsync(m => m.PlanId == plan.Id);
-            if (hasActiveMemberships)
-            {
-                return RedirectToAction(nameof(Index));
-            }
-
             return View(plan);
         }
 
+        [ValidateAntiForgeryToken]
         [HttpPost]
-        public async Task<IActionResult> Edit([FromRoute]int id ,Plan updatedPlan, CancellationToken ct)
+        public async Task<IActionResult> Edit([FromRoute] int id, UpdatePlanViewModel updatedPlan, CancellationToken ct)
         {
-
-            var plan = await _planRepository.GetById(id, ct);
-            if (plan is null || !plan.IsActive)
+            if (!ModelState.IsValid)
             {
-                return RedirectToAction(nameof(Index));
+                return View(updatedPlan);
             }
 
-            var hasActiveMemberships = await _membershipRepository.AnyAsync(m => m.PlanId == plan.Id);
-            if (hasActiveMemberships)
-            {
-                return RedirectToAction(nameof(Index));
-            }
+            var result = await _planService.UpdatePlanAsync(id, updatedPlan, ct);
 
-            plan.Name = updatedPlan.Name;
-            plan.Price = updatedPlan.Price;
-            plan.DurationDays = updatedPlan.DurationDays;
-            plan.Description = updatedPlan.Description;
-            plan.UpdatedAt = DateTime.Now;
-
-            var result = await _planRepository.UpdateAsync(ct) >0;
             if (result)
             {
-                TempData["successMsg"] = "Updated Successfully";
+                TempData["successMsg"] = "Updated Sucessfully";
                 return RedirectToAction(nameof(Index));
             }
             else
             {
-                TempData["errorMsg"] = "Can Update This Plan";
+                TempData["errorMsg"] = "Failed To Update It Has Active Members Or Inactive Plan"; 
                 return View(updatedPlan);
             }
-          
-        }
-        
 
         }
 
     }
-
+}

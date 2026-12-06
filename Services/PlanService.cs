@@ -1,0 +1,93 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using mvc03.Entities;
+using mvc03.Repositories;
+using mvc03.Repositories.Contract;
+using mvc03.Services.Contract;
+using mvc03.ViewModels;
+namespace mvc03.Services
+{
+    public class PlanService : IPlanService
+    {
+        private readonly IPlanRepository _planRepository;
+        private readonly IMembershipRepository _membershipRepository;
+        public PlanService(IPlanRepository planRepository, IMembershipRepository membershipRepository)
+        {
+            _planRepository = planRepository;
+            _membershipRepository = membershipRepository;
+        }
+
+        
+
+        public async Task<IEnumerable<PlanViewModel>> GetAllAsync(CancellationToken ct)
+        {
+            var plans = await _planRepository.GetAll(ct);
+
+            var plansVM = plans.Select(p => new PlanViewModel()
+            {
+                Id = p.Id,
+                Name = p.Name,
+                Price = p.Price,
+                IsActive = p.IsActive,
+                Description = p.Description,
+                DurationDays = p.DurationDays
+            });
+
+            return plansVM;
+        }
+
+
+        public async Task<UpdatePlanViewModel?> GetToUpdateAsync(int id, CancellationToken ct)
+        {
+
+            var plan = await _planRepository.GetById(id, ct);
+
+            if (plan is null || !plan.IsActive)
+                return null;
+
+
+            if (await HasCurrentMembership(id))
+                return null;
+
+            var planToUpdate = new UpdatePlanViewModel()
+            {
+                Name = plan.Name,
+                Price = plan.Price,
+                Description = plan.Description,
+                DurationDays = plan.DurationDays
+            };
+
+            return planToUpdate;
+        }
+
+        public async Task<bool> UpdatePlanAsync(int id, UpdatePlanViewModel updatedPlan, CancellationToken ct)
+        {
+
+            var plan = await _planRepository.GetById(id, ct);
+
+            if (plan is null || !plan.IsActive)
+                return false;
+
+            if (await HasCurrentMembership(id))
+                return false;
+
+
+            plan.Name = updatedPlan.Name;
+            plan.Price = updatedPlan.Price;
+            plan.Description = updatedPlan.Description;
+            plan.DurationDays = updatedPlan.DurationDays;
+            plan.UpdatedAt = DateTime.Now;
+
+            var result = await _planRepository.UpdateAsync(ct) > 0;
+
+            return result;
+        }
+
+        //Helper Method
+       private async Task<bool> HasCurrentMembership(int id)
+        {
+            var hasActiveMemberships = await _membershipRepository.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.Now);
+
+            return hasActiveMemberships;
+        }
+    }
+}
