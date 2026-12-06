@@ -82,12 +82,26 @@ namespace mvc03.Services
             return result;
         }
 
+        public async Task<bool> ToggleActivationAsync(int id, CancellationToken ct)
+        {
+            var plan = await _planRepository.GetById(id, ct);
+            if (plan is null || (plan.IsActive && await HasCurrentMembership(id)))
+                return false;
+            plan.IsActive = !plan.IsActive;
+            plan.UpdatedAt = DateTime.Now;
+
+            return await _planRepository.UpdateAsync(ct) >0;
+
+        }
         //Helper Method
-       private async Task<bool> HasCurrentMembership(int id)
+        private async Task<bool> HasCurrentMembership(int id)
         {
             var hasActiveMemberships = await _membershipRepository.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.Now);
 
             return hasActiveMemberships;
         }
+
+
+
     }
 }

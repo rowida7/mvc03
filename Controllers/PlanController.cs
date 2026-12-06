@@ -58,5 +58,18 @@ namespace mvc03.Controllers
 
         }
 
+
+
+        public async Task<IActionResult> ToggleStatus(int id, CancellationToken ct)
+        {
+            var result = await _planService.ToggleActivationAsync(id, ct);
+            if (result)
+                TempData["successMsg"] = "Plan activity changed";
+            else
+                TempData["errorMsg"] = "Failed to change activity of plan";
+
+            return RedirectToAction(nameof(Index));
+        }
+
     }
 }

@@ -8,6 +8,7 @@ namespace mvc03.Services.Contract
         Task<IEnumerable<PlanViewModel>> GetAllAsync(CancellationToken ct);
         Task<UpdatePlanViewModel?> GetToUpdateAsync(int id, CancellationToken ct);
         Task<bool> UpdatePlanAsync(int id, UpdatePlanViewModel updatedPlan, CancellationToken ct);
+        Task<bool> ToggleActivationAsync (int id,CancellationToken ct);
 
     }
 }

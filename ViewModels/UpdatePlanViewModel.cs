@@ -4,6 +4,7 @@ namespace mvc03.ViewModels
 {
     public class UpdatePlanViewModel
     {
+        public int Id { get; set; }
         [Display(Name= "Plan")]
         public string Name { get; set; } = null!;
 
