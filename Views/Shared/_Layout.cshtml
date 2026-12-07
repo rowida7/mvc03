@@ -89,6 +89,6 @@
     <script src="~/js/site.js"></script>
     <a href="~/lib/jquery/dist/jquery.min.map">~/lib/jquery/dist/jquery.min.map</a>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    @RenderSection("validationScripts")
+    @await RenderSectionAsync("validationScripts", required: false)
 </body>
 </html>
