@@ -44,7 +44,7 @@ namespace mvc03.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Address");
+                    b.ToTable("Address", (string)null);
                 });
 
             modelBuilder.Entity("mvc03.Entities.Member", b =>
@@ -104,7 +104,7 @@ namespace mvc03.Migrations
                     b.HasIndex("Phone")
                         .IsUnique();
 
-                    b.ToTable("Members", t =>
+                    b.ToTable("Members", null, t =>
                         {
                             t.HasCheckConstraint("CK_Member_Phone", "Phone like '010%' or Phone  like '011%' or Phone  like '012%' or Phone like '015%'");
                         });
@@ -142,7 +142,7 @@ namespace mvc03.Migrations
 
                     b.HasIndex("PlanId");
 
-                    b.ToTable("Memberships");
+                    b.ToTable("Memberships", (string)null);
                 });
 
             modelBuilder.Entity("mvc03.Entities.Plan", b =>
@@ -178,7 +178,7 @@ namespace mvc03.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Plans", t =>
+                    b.ToTable("Plans", null, t =>
                         {
                             t.HasCheckConstraint("Ck_DurationDays", "DurationDays between 1 and 365");
                         });
@@ -255,7 +255,7 @@ namespace mvc03.Migrations
 
                     b.HasIndex("TrainerId");
 
-                    b.ToTable("Sessions", t =>
+                    b.ToTable("Sessions", null, t =>
                         {
                             t.HasCheckConstraint("CK_Session_EndDate", "EndDate > StartDate");
 
@@ -321,7 +321,7 @@ namespace mvc03.Migrations
                     b.HasIndex("Phone")
                         .IsUnique();
 
-                    b.ToTable("Trainers", t =>
+                    b.ToTable("Trainers", null, t =>
                         {
                             t.HasCheckConstraint("CK_Trainer_Phone", "Phone like '010%' or Phone  like '011%' or Phone  like '012%' or Phone like '015%'");
                         });

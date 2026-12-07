@@ -1,4 +1,4 @@
-﻿namespace mvc03.ViewModels
+﻿namespace mvc03.ViewModels.Plan
 {
     public class PlanViewModel
     {

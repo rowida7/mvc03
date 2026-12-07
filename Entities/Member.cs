@@ -15,7 +15,6 @@ namespace mvc03.Entities
         public Gender Gender { get; set; }
         public DateOnly JoinDate { get; set; }
         public string Photo { get; set; } = null!;
-
         public ICollection<Membership> Memberships { get; set; }
         = new HashSet<Membership>();
 

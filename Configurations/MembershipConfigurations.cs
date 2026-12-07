@@ -21,6 +21,7 @@ namespace mvc03.Configurations
                 .HasForeignKey(ms => ms.PlanId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            builder.Ignore(ms => ms.Status);
 
 
         }

@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using mvc03.ViewModels;
+using mvc03.ViewModels.Plan;
 
 namespace mvc03.Services.Contract
 {

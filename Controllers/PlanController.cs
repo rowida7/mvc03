@@ -3,7 +3,7 @@ using mvc03.Entities;
 using mvc03.Repositories;
 using mvc03.Repositories.Contract;
 using mvc03.Services.Contract;
-using mvc03.ViewModels;
+using mvc03.ViewModels.Plan;
 
 namespace mvc03.Controllers
 {
