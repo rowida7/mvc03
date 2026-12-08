@@ -39,12 +39,13 @@ namespace mvc03.Services
 
             var memberVm = new DetailsViewModel()
             {
+                Id = member.Id,
                 Name = member.Name,
                 Email = member.Email,
                 Phone = member.Phone,
                 Gender = member.Gender.ToString(),
                 DateOfBirth = member.DateOfBirth.ToShortDateString(),
-                Address = $"{member.Address.Building_Number}-{member.Address.Street}-{member.Address.City}",
+                Address = $"{member.Address?.Building_Number}-{member.Address?.Street}-{member.Address?.City}" ,
                 PlanName = member.Memberships.FirstOrDefault()?.Plan?.Name,
                 StartDate = member.Memberships.FirstOrDefault()?.StartDate.ToShortDateString(),
                 EndDate = member.Memberships.FirstOrDefault()?.EndDate.ToShortDateString(),
