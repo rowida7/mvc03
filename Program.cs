@@ -4,6 +4,8 @@ using mvc03.Repositories;
 using mvc03.Repositories.Contract;
 using mvc03.Services.Contract;
 using mvc03.Services;
+using mvc03.Profiles;
+using AutoMapper;
 
 namespace mvc03
 {
@@ -20,12 +22,14 @@ namespace mvc03
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped<IMemberService, MemberService>();
+
             builder.Services.AddDbContext<GymContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
 
-
+            builder.Services.AddAutoMapper(mapper => mapper.AddProfile(new MappingProfile()));
+            
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

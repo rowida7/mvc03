@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
 using mvc03.Entities;
 using mvc03.Repositories;
 using mvc03.Repositories.Contract;
@@ -10,10 +11,12 @@ namespace mvc03.Services
     {
         private readonly IPlanRepository _planRepository;
         private readonly IMembershipRepository _membershipRepository;
-        public PlanService(IPlanRepository planRepository, IMembershipRepository membershipRepository)
+        private readonly IMapper _mapper;
+        public PlanService(IPlanRepository planRepository, IMembershipRepository membershipRepository,IMapper mapper)
         {
             _planRepository = planRepository;
             _membershipRepository = membershipRepository;
+            _mapper = mapper;
         }
 
         
@@ -22,16 +25,17 @@ namespace mvc03.Services
         {
             var plans = await _planRepository.GetAll(ct);
 
-            var plansVM = plans.Select(p => new PlanViewModel()
-            {
-                Id = p.Id,
-                Name = p.Name,
-                Price = p.Price,
-                IsActive = p.IsActive,
-                Description = p.Description,
-                DurationDays = p.DurationDays
-            });
+            //var plansVM = plans.Select(p => new PlanViewModel()
+            //{
+            //    Id = p.Id,
+            //    Name = p.Name,
+            //    Price = p.Price,
+            //    IsActive = p.IsActive,
+            //    Description = p.Description,
+            //    DurationDays = p.DurationDays
+            //});
 
+            var plansVM = _mapper.Map<IEnumerable<PlanViewModel>>(plans);
             return plansVM;
         }
 
@@ -48,14 +52,15 @@ namespace mvc03.Services
             if (await HasCurrentMembership(id))
                 return null;
 
-            var planToUpdate = new UpdatePlanViewModel()
-            {
-                Name = plan.Name,
-                Price = plan.Price,
-                Description = plan.Description,
-                DurationDays = plan.DurationDays
-            };
+            //var planToUpdate = new UpdatePlanViewModel()
+            //{
+            //    Name = plan.Name,
+            //    Price = plan.Price,
+            //    Description = plan.Description,
+            //    DurationDays = plan.DurationDays
+            //};
 
+            var planToUpdate = _mapper.Map<UpdatePlanViewModel>(plan);
             return planToUpdate;
         }
 
@@ -71,10 +76,13 @@ namespace mvc03.Services
                 return false;
 
 
-            plan.Name = updatedPlan.Name;
-            plan.Price = updatedPlan.Price;
-            plan.Description = updatedPlan.Description;
-            plan.DurationDays = updatedPlan.DurationDays;
+            //plan.Name = updatedPlan.Name;
+            //plan.Price = updatedPlan.Price;
+            //plan.Description = updatedPlan.Description;
+            //plan.DurationDays = updatedPlan.DurationDays;
+           
+
+            _mapper.Map<Plan>(updatedPlan);
             plan.UpdatedAt = DateTime.Now;
 
             var result = await _planRepository.UpdateAsync(ct) > 0;
