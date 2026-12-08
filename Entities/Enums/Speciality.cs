@@ -2,7 +2,7 @@
 {
     public enum Speciality
     {
-        Strength =1 ,
+        Strength ,
         Yoga,
         Nutrition
     }

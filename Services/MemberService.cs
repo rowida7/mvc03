@@ -31,9 +31,9 @@ namespace mvc03.Services
             return membersVm;
         }
 
-        public async Task<DetailsViewModel?> GetDetailsByIdWithPlan(int id,CancellationToken ct)
+        public async Task<DetailsViewModel?> GetDetailsByIdWithPlan(int id)
         {
-            var member = await _memberRepository.GetByIdAsync(id,ct);
+            var member = await _memberRepository.GetByIdAsync(id);
             if (member is null)
                 return null;
 

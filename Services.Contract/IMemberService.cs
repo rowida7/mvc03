@@ -5,6 +5,6 @@ namespace mvc03.Services.Contract
     public interface IMemberService
     {
         Task<IEnumerable<MemberViewModel>> GetAllAsync(CancellationToken ct); 
-        Task<DetailsViewModel> GetDetailsByIdWithPlan(int id, CancellationToken ct);
+        Task<DetailsViewModel> GetDetailsByIdWithPlan(int id);
     }
 }
