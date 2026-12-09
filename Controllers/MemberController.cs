@@ -29,5 +29,7 @@ namespace mvc03.Controllers
             }
             return View(member);
         }
+
+        public IActionResult Create() => View();
     }
 }
