@@ -40,7 +40,7 @@ namespace mvc03.ViewModels.Member
 
 
         [Required(ErrorMessage = "Phone Number Is Required")]
-        [RegularExpression(@"^(010||011||012||015)\d{8}$",ErrorMessage="Phone number should be 11 numbers")]
+        [RegularExpression(@"^(010||011||012||015)\d{8}$",ErrorMessage="Phone number should be a valid 11 numbers")]
         [DataType(DataType.PhoneNumber)]
         public string Phone { get; set; } = null!;
 
