@@ -3,8 +3,8 @@
     public class Address
     {
         public int Id { get; set; }
-        public string Building_Number { get; set; }
-        public string Street { get; set; }
-        public string City { get; set; }
+        public int Building_Number { get; set; }
+        public string Street { get; set; } = null!;
+        public string City { get; set; } = null!;
     }
 }
