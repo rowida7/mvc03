@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using mvc03.Services.Contract;
+using mvc03.ViewModels.Member;
 
 namespace mvc03.Controllers
 {
@@ -30,6 +31,26 @@ namespace mvc03.Controllers
             return View(member);
         }
 
+        [HttpGet]
         public IActionResult Create() => View();
+
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(CreateMemberViewModel model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var result = await _memberService.CreateMemberAsync(model);
+            if(!result)
+            {
+                ModelState.AddModelError("", "Cannot Add Member");
+                return View(model);
+            }
+
+            TempData["successMessage"] = "Member Added Successfully";
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

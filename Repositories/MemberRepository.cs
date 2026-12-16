@@ -2,6 +2,7 @@
 using mvc03.Context;
 using mvc03.Entities;
 using mvc03.Repositories.Contract;
+using System.Linq.Expressions;
 
 namespace mvc03.Repositories
 {
@@ -24,6 +25,17 @@ namespace mvc03.Repositories
                 .Include(m=>m.Memberships.Where(ms=>ms.EndDate> DateTime.Now).OrderBy(ms=>ms.StartDate).Take(1))
                 .ThenInclude(ms=>ms.Plan)
                 .FirstOrDefaultAsync(m => m.Id == id);
+        }
+
+        public async Task<bool> AnyAsync(Expression<Func<Member, bool>> predicate)
+        {
+            return await _dbcontext.Members.AnyAsync(predicate);
+        }
+
+        public async Task<int> AddAsync(Member member)
+        {
+            _dbcontext.Members.Add(member);
+            return await _dbcontext.SaveChangesAsync();
         }
     }
 }

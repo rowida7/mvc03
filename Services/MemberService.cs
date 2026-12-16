@@ -3,6 +3,7 @@ using mvc03.Repositories;
 using mvc03.Repositories.Contract;
 using mvc03.Services.Contract;
 using mvc03.ViewModels.Member;
+using mvc03.Entities;
 
 namespace mvc03.Services
 {
@@ -17,6 +18,7 @@ namespace mvc03.Services
             _mapper = mapper;
         }
 
+   
 
         public async Task<IEnumerable<MemberViewModel>> GetAllAsync(CancellationToken ct)
         {
@@ -41,6 +43,7 @@ namespace mvc03.Services
             if (member is null)
                 return null;
 
+            #region Manual Mapping 
             //var memberVm = new DetailsViewModel()
             //{
             //    Id = member.Id,
@@ -55,10 +58,31 @@ namespace mvc03.Services
             //    EndDate = member.Memberships.FirstOrDefault()?.EndDate.ToShortDateString(),
             //    Status = member.Memberships.FirstOrDefault()?.Status
             //};
+            #endregion
 
+            // AutoMapping 
             var memberVm = _mapper.Map<DetailsViewModel>(member);   
 
             return memberVm;
         }
+
+        public async Task<bool> CreateMemberAsync(CreateMemberViewModel model)
+        {
+            var isOldEnough = model.DateOfBirth <= DateOnly.FromDateTime(DateTime.Now).AddYears(-16);
+            if (!isOldEnough)
+                return false;
+
+            if (await _memberRepository.AnyAsync(m => model.Email == m.Email))
+                return false;
+
+            if (await _memberRepository.AnyAsync(m => model.Phone == m.Phone))
+                return false;
+
+            var member = _mapper.Map<Member>(model);
+            var result = await _memberRepository.AddAsync(member) ;
+
+            return result > 0; 
+        }
+
     }
 }

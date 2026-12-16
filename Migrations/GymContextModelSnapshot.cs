@@ -30,9 +30,8 @@ namespace mvc03.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Building_Number")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("Building_Number")
+                        .HasColumnType("int");
 
                     b.Property<string>("City")
                         .IsRequired()
@@ -44,7 +43,7 @@ namespace mvc03.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Address", (string)null);
+                    b.ToTable("Address");
                 });
 
             modelBuilder.Entity("mvc03.Entities.Member", b =>
@@ -88,7 +87,6 @@ namespace mvc03.Migrations
                         .HasColumnType("nvarchar(11)");
 
                     b.Property<string>("Photo")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("UpdatedAt")
@@ -104,7 +102,7 @@ namespace mvc03.Migrations
                     b.HasIndex("Phone")
                         .IsUnique();
 
-                    b.ToTable("Members", null, t =>
+                    b.ToTable("Members", t =>
                         {
                             t.HasCheckConstraint("CK_Member_Phone", "Phone like '010%' or Phone  like '011%' or Phone  like '012%' or Phone like '015%'");
                         });
@@ -142,7 +140,7 @@ namespace mvc03.Migrations
 
                     b.HasIndex("PlanId");
 
-                    b.ToTable("Memberships", (string)null);
+                    b.ToTable("Memberships");
                 });
 
             modelBuilder.Entity("mvc03.Entities.Plan", b =>
@@ -178,7 +176,7 @@ namespace mvc03.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Plans", null, t =>
+                    b.ToTable("Plans", t =>
                         {
                             t.HasCheckConstraint("Ck_DurationDays", "DurationDays between 1 and 365");
                         });
@@ -255,7 +253,7 @@ namespace mvc03.Migrations
 
                     b.HasIndex("TrainerId");
 
-                    b.ToTable("Sessions", null, t =>
+                    b.ToTable("Sessions", t =>
                         {
                             t.HasCheckConstraint("CK_Session_EndDate", "EndDate > StartDate");
 
@@ -321,7 +319,7 @@ namespace mvc03.Migrations
                     b.HasIndex("Phone")
                         .IsUnique();
 
-                    b.ToTable("Trainers", null, t =>
+                    b.ToTable("Trainers", t =>
                         {
                             t.HasCheckConstraint("CK_Trainer_Phone", "Phone like '010%' or Phone  like '011%' or Phone  like '012%' or Phone like '015%'");
                         });

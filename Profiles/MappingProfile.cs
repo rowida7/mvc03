@@ -25,6 +25,13 @@ namespace mvc03.Profiles
             CreateMap<Plan, PlanViewModel>();
             CreateMap<Plan, UpdatePlanViewModel>().ReverseMap();
 
+            CreateMap<CreateMemberViewModel, Member>()
+                .ForMember(dest => dest.Address, options => options.MapFrom(src => new Address()
+                {
+                    City = src.City,
+                    Street = src.Street,
+                    Building_Number= src.BuildingNumber
+                }));
 
 
         }

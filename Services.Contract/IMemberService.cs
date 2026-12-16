@@ -6,5 +6,6 @@ namespace mvc03.Services.Contract
     {
         Task<IEnumerable<MemberViewModel>> GetAllAsync(CancellationToken ct); 
         Task<DetailsViewModel> GetDetailsByIdWithPlan(int id);
+        Task<bool> CreateMemberAsync(CreateMemberViewModel model);
     }
 }

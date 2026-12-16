@@ -22,7 +22,7 @@
     </div>
     <div class="page-actions">
         <a class="btn-r btn-outline-r" asp-controller="Membership" asp-action="Create"><i class="bi bi-card-checklist"></i> New membership</a>
-        <a class="btn-r btn-primary-r" asp-action="Create"><i class="bi bi-person-plus"></i> Add member</a>
+        <a class="btn-r btn-primary-r" asp-controller="Member" asp-action="Create"><i class="bi bi-person-plus"></i> Add member</a>
     </div>
 </div>
 
@@ -33,7 +33,7 @@
             <div class="empty-icon"><i class="bi bi-people"></i></div>
             <h3>No members yet</h3>
             <p>Add your first member to start selling memberships.</p>
-            <a class="btn-r btn-primary-r" asp-action="Create"><i class="bi bi-person-plus"></i> Add member</a>
+            <a class="btn-r btn-primary-r" asp-controller="Member" asp-action="Create"><i class="bi bi-person-plus"></i> Add member</a>
         </div>
     }
     else
