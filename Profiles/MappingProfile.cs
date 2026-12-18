@@ -2,13 +2,16 @@
 using mvc03.Entities;
 using mvc03.ViewModels.Member;
 using mvc03.ViewModels.Plan;
+using mvc03.ViewModels.Trainer;
 
 namespace mvc03.Profiles
 {
-    public class MappingProfile:Profile
+    public class MappingProfile : Profile
     {
-        public MappingProfile() 
+        public MappingProfile()
         {
+            #region Member Mapping
+
             //    Address = $"{member.Address?.Building_Number}-{member.Address?.Street}-{member.Address?.City}" ?? "No Asigned Address" ,
             //    PlanName = member.Memberships.FirstOrDefault()?.Plan?.Name,
             //    StartDate = member.,
@@ -30,8 +33,15 @@ namespace mvc03.Profiles
                 {
                     City = src.City,
                     Street = src.Street,
-                    Building_Number= src.BuildingNumber
+                    Building_Number = src.BuildingNumber
                 }));
+
+            #endregion
+
+            #region Trainer Mapping
+            CreateMap<Trainer, TrainerViewModel>()
+                .ForMember(dest => dest.Address, options => options.MapFrom(src => $"{src.Address.Building_Number}-{src.Address.Street}-{src.Address.City}"));
+            #endregion
 
 
         }

@@ -1,0 +1,9 @@
+﻿using mvc03.ViewModels.Trainer;
+
+namespace mvc03.Services.Contract
+{
+    public interface ITrainerService
+    {
+        Task<IEnumerable<TrainerViewModel>> GetAll();
+    }
+}
