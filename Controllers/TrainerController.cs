@@ -16,6 +16,17 @@ namespace mvc03.Controllers
             return View(trainersViewModel);
         }
 
+        public async Task<IActionResult> Details([FromRoute] int id)
+        {
+            var trainer = await _trainerService.GetById(id);
+            if(trainer is null)
+            {
+                TempData["errorMsg"] = "Member Not Found";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(trainer);
+
+        }
 
         [HttpGet]
         public IActionResult Create()
