@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using mvc03.Services.Contract;
+using mvc03.ViewModels.Trainer;
 namespace mvc03.Controllers
 {
     public class TrainerController :Controller
@@ -29,26 +30,35 @@ namespace mvc03.Controllers
         }
 
         [HttpGet]
-        public IActionResult Create()
-        {
-            return View();
-        }
+        public IActionResult Create() => View();
+
 
         [HttpPost]
-        [ValidateAntiForgeryTokenAttribute]
-        public IActionResult CreatePost()
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(CreateTrainerViewModel model)
         {
-            return View();
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var result = await _trainerService.CreateTrainer(model);
+            if (!result)
+            {
+                ModelState.AddModelError("", "Cannot Add Member");
+                return View(model);
+            }
+
+            TempData["successMessage"] = "Trainer Added Successfully";
+            return RedirectToAction(nameof(Index));
         }
 
         [HttpGet]
-        public IActionResult Edit()
+        public IActionResult Edit([FromRoute] int id)
         {
             return View();
         }
 
         [HttpPost]
-        public IActionResult EditPost()
+        public IActionResult EditPost([FromRoute] int id)
         {
             return View();
         }

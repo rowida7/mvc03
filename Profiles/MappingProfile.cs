@@ -44,6 +44,14 @@ namespace mvc03.Profiles
 
             CreateMap<Trainer, TrainerDetailsViewModel>()
                .ForMember(dest => dest.Address, options => options.MapFrom(src => $"{src.Address.Building_Number}-{src.Address.Street}-{src.Address.City}"));
+
+            CreateMap<CreateTrainerViewModel, Trainer>()
+                .ForMember(dest => dest.Address, options => options.MapFrom(src => new Address()
+                {
+                    City = src.City,
+                    Street = src.Street,
+                    Building_Number = src.Building_Number
+                }));
             #endregion
 
 

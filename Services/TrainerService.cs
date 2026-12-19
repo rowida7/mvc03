@@ -1,5 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using mvc03.Entities;
+using mvc03.Repositories;
 using mvc03.Repositories.Contract;
 using mvc03.Services.Contract;
 using mvc03.ViewModels.Trainer;
@@ -32,6 +34,23 @@ namespace mvc03.Services
 
             var trainerViewModel = _mapper.Map<TrainerDetailsViewModel>(trainer);
             return trainerViewModel;
+        }
+
+        public async Task<bool> CreateTrainer(CreateTrainerViewModel model)
+        {
+            var isOldEnough = model.DOB<= DateOnly.FromDateTime(DateTime.Now).AddYears(-16);
+            if (!isOldEnough)
+                return false;
+
+            if (await _trainerRepository.Any(m => model.Email == m.Email))
+                return false;
+
+            if (await _trainerRepository.Any(m => model.Phone == m.Phone))
+                return false;
+
+            var trainer = _mapper.Map<Trainer>(model);
+            var result =await _trainerRepository.Add(trainer);
+            return result>0;
         }
     }
 }
