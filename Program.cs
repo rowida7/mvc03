@@ -24,6 +24,7 @@ namespace mvc03
             builder.Services.AddScoped<IMemberService, MemberService>();
             builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
+            builder.Services.AddScoped<ISessionRepository, SessionRepository>();
 
             builder.Services.AddDbContext<GymContext>(options =>
             {

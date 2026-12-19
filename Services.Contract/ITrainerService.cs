@@ -7,5 +7,6 @@ namespace mvc03.Services.Contract
         Task<IEnumerable<TrainerViewModel>> GetAll();
         Task<TrainerDetailsViewModel?> GetById(int id);
         Task<bool> CreateTrainer(CreateTrainerViewModel model);
+        Task<bool> Remove(int id);
     }
 }

@@ -34,5 +34,13 @@ namespace mvc03.Repositories
             _dbcontext.Trainers.Add(trainer);
             return _dbcontext.SaveChangesAsync();
         }
+
+        public async Task<int> Remove(Trainer trainer)
+        {
+            _dbcontext.Trainers.Remove(trainer);
+            return await _dbcontext.SaveChangesAsync();
+        }
+
+
     }
 }

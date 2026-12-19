@@ -9,5 +9,6 @@ namespace mvc03.Repositories.Contract
         Task<Trainer?> GetById(int id);
         Task<bool> Any(Expression<Func<Trainer, bool>> predicate);
         Task<int> Add(Trainer trainer);
+        Task<int> Remove(Trainer trainer);
     }
 }

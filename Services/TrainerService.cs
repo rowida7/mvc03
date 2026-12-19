@@ -11,11 +11,13 @@ namespace mvc03.Services
     public class TrainerService :ITrainerService
     {
         private readonly ITrainerRepository _trainerRepository;
+        private readonly ISessionRepository _sessionRepository;
         private readonly IMapper _mapper;
-        public TrainerService (ITrainerRepository trainerRepository, IMapper mapper)
+        public TrainerService (ITrainerRepository trainerRepository, IMapper mapper, ISessionRepository sessionRepository)
         {
             _trainerRepository = trainerRepository;
             _mapper = mapper;
+            _sessionRepository = sessionRepository;
         }
 
         public async Task<IEnumerable<TrainerViewModel>> GetAll()
@@ -51,6 +53,21 @@ namespace mvc03.Services
             var trainer = _mapper.Map<Trainer>(model);
             var result =await _trainerRepository.Add(trainer);
             return result>0;
+        }
+
+        public async Task<bool> Remove(int id)
+        {
+            var trainer = await _trainerRepository.GetById(id);
+            if (trainer is null)
+                return false;
+            if (await _sessionRepository.Any(s => s.TrainerId == id &&
+                      s.StartDate >= DateOnly.FromDateTime(DateTime.Today)))
+                return false;
+
+
+            var result =  await _trainerRepository.Remove(trainer);
+            return result > 0;
+            
         }
     }
 }

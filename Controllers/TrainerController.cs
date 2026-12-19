@@ -63,5 +63,34 @@ namespace mvc03.Controllers
             return View();
         }
 
+        [HttpGet]
+        public async Task<IActionResult> Delete([FromRoute] int id)
+        {
+            var trainer = await _trainerService.GetById(id);
+            if (trainer is null)
+            {
+                TempData["errorMessage"] = "Trainer is not found";
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(trainer);
+                
+        }
+
+        [HttpPost]
+        [ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed([FromRoute] int id)
+        {
+            var result = await _trainerService.Remove(id);
+            if(!result)
+                TempData["errorMessage"] = "Failed To Delete Trainer";
+            else
+                TempData["successsMessage"] = "Trainer Deleted Successfully";
+
+            return RedirectToAction(nameof(Index));
+        }
+
+
     }
 }

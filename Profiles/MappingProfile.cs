@@ -52,6 +52,9 @@ namespace mvc03.Profiles
                     Street = src.Street,
                     Building_Number = src.Building_Number
                 }));
+
+            //CreateMap<Trainer, TrainerToUpdateViewModel>();
+            //CreateMap<TrainerToUpdateViewModel, Trainer>();
             #endregion
 
 
