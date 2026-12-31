@@ -91,6 +91,19 @@ namespace mvc03.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [HttpGet]
+        public async Task<IActionResult> Editt([FromRoute]int id)
+        {
+            return View();
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> Edit()
+        {
+            return View();
+        }
+
 
     }
 }
