@@ -11,11 +11,13 @@ namespace mvc03.Services
     {
         private readonly IMemberRepository _memberRepository;
         private readonly IMapper _mapper;
-
-        public MemberService(IMemberRepository memberRepository, IMapper mapper)
+        private readonly IAttachmentService _attachmentService;
+        private const string FolderName = "MemberPhotos";
+        public MemberService(IMemberRepository memberRepository, IMapper mapper, IAttachmentService attachmentService)
         {
             _memberRepository = memberRepository;
             _mapper = mapper;
+            _attachmentService = attachmentService;
         }
 
    
@@ -78,11 +80,25 @@ namespace mvc03.Services
             if (await _memberRepository.AnyAsync(m => model.Phone == m.Phone))
                 return false;
 
-            var member = _mapper.Map<Member>(model);
-            var result = await _memberRepository.AddAsync(member) ;
+            await using var photoInputStream = model.Photo.OpenReadStream();
+            var photo = await _attachmentService.UploadAsync(photoInputStream, model.Photo.FileName, FolderName);
+            if (string.IsNullOrEmpty(photo))
+                return false;
 
-            return result > 0; 
+
+            var member = _mapper.Map<Member>(model);
+            member.Photo = photo;
+            var result = await _memberRepository.AddAsync(member)>0 ;
+
+            if (!result)
+                _attachmentService.DeleteAsync(photo, FolderName);
+
+            return result; 
         }
 
+        public async Task<string?> GetPhoto(int memberId)
+        {
+            return await _memberRepository.GetPhoto(memberId);
+        }
     }
 }

@@ -7,9 +7,12 @@ namespace mvc03.Controllers
     public class MemberController :Controller
     {
         private readonly IMemberService _memberService;
-        public MemberController(IMemberService memberService) 
+        private readonly IAttachmentService _attachmentService;
+
+        public MemberController(IMemberService memberService, IAttachmentService attachmentService) 
         {
             _memberService = memberService;
+            _attachmentService = attachmentService;
         }
 
         [HttpGet]
@@ -54,6 +57,19 @@ namespace mvc03.Controllers
         }
 
 
+        [HttpGet]
+        public async Task<IActionResult> Picture(int id)
+        {
+            var photo = await _memberService.GetPhoto(id);
+            if (string.IsNullOrEmpty(photo))
+                return NotFound();
 
+            var file = _attachmentService.GetFile(photo, "MemberPhotos");
+
+            if (file is null)
+                return NotFound();
+
+            return File(file.Value.stream, file.Value.contentType);
+        }
     }
 }

@@ -37,5 +37,14 @@ namespace mvc03.Repositories
             _dbcontext.Members.Add(member);
             return await _dbcontext.SaveChangesAsync();
         }
+
+        public async Task<string?> GetPhoto(int memberId)
+        {
+            return await _dbcontext.Members.AsNoTracking()
+                .Where(m => m.Id == memberId)
+                .Select(m => m.Photo)
+                .FirstOrDefaultAsync();
+
+        }
     }
 }
